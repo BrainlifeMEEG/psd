@@ -21,7 +21,7 @@ Calls `Raw.compute_psd(method='welch')` separately for the EEG, gradiometer and 
 | | |
 |---|---|
 | **Inputs** | `neuro/meeg/mne/raw` |
-| **Outputs** | `neuro/meeg/psd` · `raw` |
+| **Outputs** | `neuro/meeg/psd` |
 | **Container** | `brainlifemeeg/mne:1.12.1` |
 | **Resources** | 8 CPUs · 0.17 h walltime |
 | **Run it** | [doi.org/10.25663/brainlife.app.530](https://doi.org/10.25663/brainlife.app.530) |
@@ -39,7 +39,7 @@ Calls `Raw.compute_psd(method='welch')` separately for the EEG, gradiometer and 
 | `out_grad` | `neuro/meeg/psd` (tags `psd`, `grad`, `raw`) | PSD of the gradiometers in dB (`psd.tsv`), written only if the data contain gradiometers. |
 | `out_mag` | `neuro/meeg/psd` (tags `psd`, `mag`, `raw`) | PSD of the magnetometers in dB (`psd.tsv`), written only if the data contain magnetometers. |
 | `out_eeg` | `neuro/meeg/psd` (tags `psd`, `eeg`, `raw`) | PSD of the EEG channels in dB (`psd.tsv`), written only if the data contain EEG channels. |
-| `out_figs` | `raw` (tags `psd_image`, `raw`) | PSD plots: computed PSD per channel type (`psd_computed.png`) and MNE-Python PSD plot (`psd_mne.png`). |
+| `out_figs` | — | PSD plots: computed PSD per channel type (`psd_computed.png`) and MNE-Python PSD plot (`psd_mne.png`); not archived, shown in `product.json`. |
 
 <details>
 <summary><b>Parameters</b> (11)</summary>
@@ -70,7 +70,7 @@ Calls `Raw.compute_psd(method='welch')` separately for the EEG, gradiometer and 
 2. Select the input `mne`: a `neuro/meeg/mne/raw` dataset from your project.
 3. Set the frequency range `fmin` and `fmax` and, if needed, the Welch parameters (`n_fft`, `n_overlap`, `n_per_seg`, `window`), the time range (`tmin`, `tmax`), `average`, `reject_by_annotation` and `proj`.
 4. Press **Execute**.
-5. The PSD tables (`psd.tsv` in `out_grad`, `out_mag` and `out_eeg`) and the PSD plots (`out_figs`) are saved to your project.
+5. The PSD tables (`psd.tsv` in `out_grad`, `out_mag` and `out_eeg`) are saved to your project; the PSD plots (`out_figs`) are shown on the process page.
 
 ### Locally
 
